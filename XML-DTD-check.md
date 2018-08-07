@@ -5,33 +5,29 @@
   way  = nd+, tag*
   relation =  member+ , tag*
 ```
-PS: it is a simplified DTD notation based on [formal RELAX_NG Compact_syntax](https://en.wikipedia.org/wiki/RELAX_NG#Compact_syntax)... Used to fast expression in textual discussions, or to help UML building.
+PS: it is a simplified DTD notation based on [formal RELAX_NG Compact_syntax](https://en.wikipedia.org/wiki/RELAX_NG#Compact_syntax)... Used to fast expression in textual discussions, or to help UML building with [yUML](https://yuml.me)
 
-![](https://yuml.me/5676f9fb.png)
+![](https://yuml.me/5676f9fb.png)<br/> Or including basic attributes:
+![](https://yuml.me/310af778.png)
 
 ```
 [osm]<>--1[bounds]
-[osm]<>--*[node]
-[osm]<>--*[way]
-[osm]<>--*[relation]
-[relation]<>--1..*[member]
-[way]<>--2..*[nd]
-[node]<>--*[tag]
+[osm]<>--*[node|id]
+[osm]<>--*[way|id]
+[osm]<>--*[relation|id]
+[relation]<>--1..*[member|idref]
+[way]<>--2..*[nd|idref]
+[node]<>--*[tag|k;v]
 [way]<>--*[tag]
 [relation]<>--*[tag]
 ```
-
-this DTD use the .. and all other conform ...
-.. Seria bom esboçar com yUML.
 
 Example: https://www.openstreetmap.org/api/0.6/relation/1589323
 ```xml
 <tag k="route" v="tram"/>
 <tag k="type" v="route"/>
 ```
-
-
-The used of bigint (8 bytes integer) in the OSM ID representation is not documented.
+PS: something as the used of bigint (8 bytes integer) in the OSM ID representation is not documented.
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
