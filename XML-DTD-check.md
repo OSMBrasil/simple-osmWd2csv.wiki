@@ -5,6 +5,21 @@
   way  = nd+, tag*
   relation =  member+ , tag*
 ```
+PS: it is a simplified DTD notation based on [formal RELAX_NG Compact_syntax](https://en.wikipedia.org/wiki/RELAX_NG#Compact_syntax)... Used to fast expression in textual discussions, or to help UML building.
+
+![](https://yuml.me/5676f9fb.png)
+
+```
+[osm]<>--1[bounds]
+[osm]<>--*[node]
+[osm]<>--*[way]
+[osm]<>--*[relation]
+[relation]<>--1..*[member]
+[way]<>--2..*[nd]
+[node]<>--*[tag]
+[way]<>--*[tag]
+[relation]<>--*[tag]
+```
 
 this DTD use the .. and all other conform ...
 .. Seria bom esboçar com yUML.
@@ -16,8 +31,6 @@ Example: https://www.openstreetmap.org/api/0.6/relation/1589323
 ```
 
 
-Simplified DTD notation based on [formal RELAX_NG Compact_syntax](https://en.wikipedia.org/wiki/RELAX_NG#Compact_syntax).
-Used to fast expression in textual discussions, or to help UML building.
 The used of bigint (8 bytes integer) in the OSM ID representation is not documented.
 
 ```xml
