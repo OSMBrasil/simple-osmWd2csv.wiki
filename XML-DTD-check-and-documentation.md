@@ -1,4 +1,6 @@
- As showed by [example.md](https://github.com/OSMBrasil/simple-osmWd2csv/blob/master/example.md) there are a simple non-generalized DTD: 
+The main entry OSM's XML definition is [Wiki/OSM_XML](https://wiki.openstreetmap.org/wiki/OSM_XML).
+ 
+As showed by [example.md](https://github.com/OSMBrasil/simple-osmWd2csv/blob/master/example.md) there are a simple non-generalized DTD: 
 ```
   osm  = bounds, (node|way|relation)+
   node = tag*
@@ -47,4 +49,14 @@ PS: something as the used of bigint (8 bytes integer) in the OSM ID representati
 ```
 
 As explainded by [API_v0.6/DTD](https://wiki.openstreetmap.org/wiki/API_v0.6/DTD) the `.osm` format is an simple XML with elements .... But no `bounds` see [JOSM_file_format](https://wiki.openstreetmap.org/wiki/JOSM_file_format)
+
+## Validation
+
+See answers about Wikidata question, and something more at [JOSM/Validator](https://wiki.openstreetmap.org/wiki/JOSM/Validator).
+
+## Representation and dumps
+The XML OSM represents [Map Features](https://wiki.openstreetmap.org/wiki/Map_features)...
+
+When dumping ... As explained by [Geofabrik Downloads](http://download.geofabrik.de/technical.html), boundaries can "include a litte more of a neighbouring country", so there are some duplications to be checked.
+
 
