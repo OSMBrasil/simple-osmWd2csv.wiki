@@ -21,6 +21,7 @@ PS: it is a simplified DTD notation based on [formal RELAX_NG Compact_syntax](ht
 [way]<>--*[tag]
 [relation]<>--*[tag]
 ```
+See also [GoJS](https://github.com/NorthwoodsSoftware/GoJS) as free (but ugly to build) alternative for yUML.
 
 Example: https://www.openstreetmap.org/api/0.6/relation/1589323
 ```xml
