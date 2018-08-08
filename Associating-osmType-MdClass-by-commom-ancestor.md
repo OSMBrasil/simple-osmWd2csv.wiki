@@ -35,12 +35,32 @@ FROM wdosm.li_raw2
 GROUP BY 1,2 
 order by 3 desc,1,2;
 ```
-## Check
+## Check commom ancestor
 
 ```sparql
+# 1. Show the most frequents parent (in "item instance of parent")
+SELECT ?of ?ofLabel (COUNT(?of) AS ?count)
+WHERE 
+{
+  ?item wdt:P31 ?of.
+  FILTER ( ?item IN (
+    wd:Q43233, wd:Q41428, wd:Q155, wd:Q320487, wd:Q632789, wd:Q1804813, 
+    wd:Q2008271, wd:Q389536, wd:Q2008249, wd:Q1008242, wd:Q2008293, 
+    wd:Q1967407, wd:Q2011913, wd:Q1804899, wd:Q2008596, wd:Q955985, 
+    wd:Q655734, wd:Q2009474, wd:Q2008337, wd:Q2008573, wd:Q2008277, 
+    wd:Q651613, wd:Q1805166
+  ) )
+  SERVICE wikibase:label { 
+     bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en".
+  }
+}
+GROUP BY ?of ?ofLabel 
+ORDER BY DESC(COUNT(?of)) ?of
 
-# check if all are instances of the correct superclass 
-SELECT DISTINCT ?item ?itemLabel 
+# 2. Check the "commom ancestor" of the most frequent cases... supposing Q1048835
+
+# 3. Check if all are indirect instances of the supposed superclass 
+SELECT (COUNT(DISTINCT ?item) AS ?count) 
 WHERE {
   ?item (wdt:P31|wdt:P279)* wd:Q1048835 .
   FILTER ( ?item IN (
@@ -55,7 +75,7 @@ WHERE {
   }
 }
 
-# lista all possible sub-classes, counting each one
+# PS: you can also list all possible sub-classes, counting each one
 SELECT ?x ?xLabel (COUNT(?x) AS ?count)
 WHERE 
 {
