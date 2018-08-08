@@ -35,7 +35,7 @@ FROM wdosm.li_raw2
 GROUP BY 1,2 
 order by 3 desc,1,2;
 ```
-## Check commom ancestor
+## Check common ancestor
 
 ```sparql
 # 1. Show the most frequents parent (in "item instance of parent")
