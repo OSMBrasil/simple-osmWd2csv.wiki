@@ -22,12 +22,18 @@ group by 1,2 order by 3 desc,1,2;
  r        | watershed        |     2 | {582321}
 ```
 
-Using some 
+Using some better format
 ```sql
 CREATE FUNCTION wdosm.wd_id_sparql(  bigint[] ) RETURNS text AS $f$
   SELECT 'wd:Q'||array_to_string(  array_agg(x) ,  ', wd:Q'  )
   FROM unnest($1) t(x)
 $f$ language SQL IMMUTABLE;
+
+SELECT osm_type, feature_type, 
+       count(*) as n, wdosm.wd_id_sparql((array_agg_mult(wd_ids))[1:100]) 
+FROM wdosm.li_raw2 
+GROUP BY 1,2 
+order by 3 desc,1,2;
 ```
 ## Check
 
@@ -49,11 +55,12 @@ WHERE {
   }
 }
 
-# lista all possible classes, ideal is to count
-SELECT DISTINCT ?of ?ofLabel
+# lista all possible sub-classes, counting each one
+SELECT ?x ?xLabel (COUNT(?x) AS ?count)
 WHERE 
 {
-  ?item wdt:P31 ?of.
+  ?x (wdt:P31|wdt:P279)* wd:Q1048835 .
+  ?item wdt:P31 ?x .
   FILTER ( ?item IN (
     wd:Q43233, wd:Q41428, wd:Q155, wd:Q320487, wd:Q632789, wd:Q1804813, 
     wd:Q2008271, wd:Q389536, wd:Q2008249, wd:Q1008242, wd:Q2008293, 
@@ -64,6 +71,6 @@ WHERE
   SERVICE wikibase:label { 
      bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en".
   }
-}
+} GROUP BY ?x ?xLabel
 ```
 
