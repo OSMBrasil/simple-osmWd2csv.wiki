@@ -1,4 +1,4 @@
-Basic counting:
+Basic counting of **elements with wikidata-tag**:
 
 osm_type  | feature_type    | elements
 ----------|-----------------|--------
