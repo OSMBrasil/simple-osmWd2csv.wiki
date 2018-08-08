@@ -1,4 +1,18 @@
 Basic counting:
+
+osm_type  | feature_type    | elements
+----------|-----------------|--------
+ relation | boundary        |  5332
+ relation | multipolygon    |   432
+ relation | route           |   203
+ relation | waterway        |   117
+ way      | waterway        |    62
+ relation | public          |    56
+ node     | enforcement     |    10
+ way      | boundary        |     8
+ relation | site            |     3
+
+
 ```sql
 select osm_type, feature_type, 
        count(*) as n, (array_agg_mult(wd_ids))[1:10] 
