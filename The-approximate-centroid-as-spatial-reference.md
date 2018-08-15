@@ -1,6 +1,6 @@
 The quality control needs a spatial reference: any piece of information that identify the original spatial context or position of the Mao Feature.  The only aspect is that greater changes on position will affect this reference, and ... spatial neighbors have similar references.
 
-Example of to "neighbors" nodes:
+Example of two "neighbors" _nodes_:
 
  osm_type |   osm_id   |  wd_id   |   centroid    
 ----------|------------|----------|---------------
