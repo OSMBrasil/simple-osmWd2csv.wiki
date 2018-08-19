@@ -1,3 +1,7 @@
+See also 
+* geohexa project: https://github.com/Qarj/geohexa
+* [discussion about formula of unique number](https://stackoverflow.com/questions/8285599/is-there-a-formula-to-change-a-latitude-and-longitude-into-a-single-number).
+
 The quality control needs a spatial reference: any piece of information that identify the original spatial context or position of the Mao Feature.  The only aspect is that greater changes on position will affect this reference, and ... spatial neighbors have similar references.
 
 Example of two "neighbors" _nodes_:
