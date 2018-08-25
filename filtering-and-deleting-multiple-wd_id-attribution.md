@@ -52,3 +52,29 @@ wd_id   | n  | n_rs |  types  |         geohashes          |        features
  10362845 |  5 |    0 | {w}     |                            | 
   8779002 |  5 |    1 | {n,r}   | {6gyf}                     | {public_transport}
  25431490 |  5 |    0 | {w}     |                            | {service}
+
+## Grouping and making error 
+
+```sql
+select * 
+from (
+  select wd_id, count(*) as n, 
+     count(*) FILTER (WHERE osm_type='r') n_rs,
+     max(osm_id) FILTER (WHERE osm_type='r') osm_id 
+  from wdosm.main 
+  where wd_id is not null 
+  group by 1 having count(*)>1
+) t where n_rs=1 order by 2 desc;
+```
+
+wd_id   | n  | n_rs | osm_id  
+----------|----|------|---------
+  6110511 | 25 |    1 | 7902731
+  1878476 | 11 |    1 |  297643
+   191635 |  9 |    1 | 2394867
+  1482729 |  6 |    1 | 5122661
+  8779002 |  5 |    1 | 7927736
+  2883491 |  4 |    1 | 7579804
+   703126 |  4 |    1 | 2604158
+  6890218 |  4 |    1 | 8192044
+  7419392 |  4 |    1 | 7634747
